@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physicakil - 50 Question Bank</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #e0e5ec; color: #2d3748; overflow-x: hidden; }
+        .font-caveat { font-family: 'Caveat', cursive; }
+        .neu-flat { background: #e0e5ec; box-shadow: 9px 9px 16px #a3b1c6, -9px -9px 16px #ffffff; border-radius: 20px; }
+        .neu-inset { background: #e0e5ec; box-shadow: inset 6px 6px 10px #a3b1c6, inset -6px -6px 10px #ffffff; border-radius: 20px; }
+        .neu-btn { background: #e0e5ec; box-shadow: 6px 6px 12px #a3b1c6, -6px -6px 12px #ffffff; border-radius: 12px; transition: all 0.2s ease; cursor: pointer; outline: none; border: none; }
+        .correct-anim { background: #86efac !important; box-shadow: inset 4px 4px 8px #4ade80; color: #166534; transform: scale(0.98); }
+        .wrong-anim { background: #fca5a5 !important; box-shadow: inset 4px 4px 8px #f87171; color: #991b1b; transform: scale(0.98); }
+        .progress-fill { transition: width 0.5s ease-in-out; background: linear-gradient(90deg, #60a5fa, #3b82f6); }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex flex-col items-center">
+    <!-- Bar Navigasi Atas -->
+<nav class="w-full max-w-3xl mx-auto flex justify-between items-center mb-8">
+    
+    <!-- TOMBOL BACK TO HOME -->
+    <a href="index.html" class="flex items-center gap-2 px-5 py-2.5 bg-black text-white rounded-xl hover:bg-gray-800 transition-all shadow-[4px_4px_0px_0px_#ccc] active:translate-y-1 active:shadow-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span class="text-[11px] font-black uppercase tracking-[0.15em]">Home</span>
+    </a>
+
+    <!-- Brand Label (Optional) -->
+    <div class="text-right hidden sm:block">
+        <span class="text-[10px] font-black uppercase text-gray-300 tracking-widest">PhysicaLux Simulation</span>
+    </div>
+</nav>
+
+    <div id="quiz-box" class="w-full max-w-3xl">
+        <div class="flex justify-between items-center mb-6">
+            <div class="neu-flat px-6 py-2 font-caveat text-xl font-bold">Soal <span id="q-num">1</span>/10</div>
+            <div class="w-1/3 h-4 neu-inset overflow-hidden">
+                <div id="progress-bar" class="progress-fill h-full w-0"></div>
+            </div>
+            <div class="neu-flat px-6 py-2 font-mono font-bold text-blue-600" id="live-score">Skor: 0</div>
+        </div>
+
+        <div class="neu-inset p-8 md:p-12 min-h-[420px] flex flex-col items-center justify-center">
+            <h2 id="question-text" class="font-caveat text-3xl md:text-4xl text-center mb-10 leading-snug">Memuat tantangan...</h2>
+            <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full"></div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="hidden w-full max-w-md mt-10">
+        <div class="neu-flat p-10 text-center">
+            <h1 class="font-caveat text-5xl font-bold mb-2">Hasil Ujian</h1>
+            <div class="neu-inset py-8 my-6">
+                <div id="final-grade" class="text-7xl font-bold text-blue-500">0</div>
+                <p class="font-caveat text-2xl mt-2" id="grade-label">Hebat!</p>
+            </div>
+            <button onclick="location.reload()" class="neu-btn w-full py-4 font-bold text-blue-600 mb-4">ACAK 10 SOAL BARU</button>
+            <a href="index.html" class="block neu-btn w-full py-4 text-gray-500 no-underline">BERANDA</a>
+        </div>
+    </div>
+
+    <script>
+        const masterBank = [
+            { q: "Satuan SI untuk arus listrik adalah?", a: ["Ampere", "Volt", "Ohm", "Watt"], c: "Ampere" },
+            { q: "Hukum II Newton menyatakan bahwa F sama dengan?", a: ["m x a", "m / a", "v / t", "m x g"], c: "m x a" },
+            { q: "Planet terbesar di tata surya adalah?", a: ["Jupiter", "Saturnus", "Neptunus", "Bumi"], c: "Jupiter" },
+            { q: "Alat pengukur suhu adalah?", a: ["Termometer", "Barometer", "Higrometer", "Ohmeter"], c: "Termometer" },
+            { q: "Energi yang dimiliki benda karena ketinggiannya?", a: ["Potensial", "Kinetik", "Mekanik", "Kalor"], c: "Potensial" },
+            { q: "Partikel penyusun atom yang bermuatan negatif?", a: ["Elektron", "Proton", "Neutron", "Positron"], c: "Elektron" },
+            { q: "Cahaya merambat paling lambat pada medium?", a: ["Intan", "Air", "Udara", "Kaca"], c: "Intan" },
+            { q: "Siapa penemu gaya gravitasi?", a: ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Tesla"], c: "Isaac Newton" },
+            { q: "Bunyi pantul yang terdengar setelah bunyi asli?", a: ["Gema", "Gaung", "Nada", "Desah"], c: "Gema" },
+            { q: "Suhu nol mutlak dalam Kelvin adalah?", a: ["0 K", "273 K", "-273 K", "100 K"], c: "0 K" },
+            { q: "Pusat tata surya adalah?", a: ["Matahari", "Bumi", "Black Hole", "Jupiter"], c: "Matahari" },
+            { q: "Logam yang berwujud cair pada suhu ruang?", a: ["Raksa", "Besi", "Emas", "Aluminium"], c: "Raksa" },
+            { q: "Kaca pembesar menggunakan lensa?", a: ["Cembung", "Cekung", "Datar", "Ganda"], c: "Cembung" },
+            { q: "Perubahan gas menjadi padat disebut?", a: ["Mengkristal", "Menyublim", "Menguap", "Mencair"], c: "Mengkristal" },
+            { q: "Satuan frekuensi adalah?", a: ["Hertz", "Joule", "Pascal", "Newton"], c: "Hertz" },
+            { q: "Hukum yang menjelaskan tekanan fluida statis?", a: ["Pascal", "Ohm", "Newton", "Kepler"], c: "Pascal" },
+            { q: "Warna cahaya dengan panjang gelombang terpendek?", a: ["Ungu", "Merah", "Hijau", "Kuning"], c: "Ungu" },
+            { q: "Energi tidak dapat diciptakan atau dimusnahkan adalah hukum?", a: ["Kekekalan Energi", "Hukum I Newton", "Hukum Archimedes", "Hukum Ohm"], c: "Kekekalan Energi" },
+            { q: "Alat untuk mengukur hambatan listrik?", a: ["Ohmmeter", "Amperemeter", "Voltmeter", "Wattmeter"], c: "Ohmmeter" },
+            { q: "Benda langit yang memancarkan cahaya sendiri?", a: ["Bintang", "Planet", "Bulan", "Meteor"], c: "Bintang" },
+            { q: "Gaya tarik menarik antar molekul sejenis?", a: ["Kohesi", "Adhesi", "Kapilaritas", "Tegangan Permukaan"], c: "Kohesi" },
+            { q: "Titik beku air pada skala Fahrenheit?", a: ["32 °F", "0 °F", "100 °F", "212 °F"], c: "32 °F" },
+            { q: "Kecepatan adalah besaran?", a: ["Vektor", "Skalar", "Pokok", "Turunan"], c: "Vektor" },
+            { q: "Alat yang mengubah energi mekanik menjadi listrik?", a: ["Generator", "Motor Listrik", "Transformator", "Baterai"], c: "Generator" },
+            { q: "Tekanan udara diukur dengan?", a: ["Barometer", "Termometer", "Manometer", "Anemometer"], c: "Barometer" },
+            { q: "Hubungan V, I, dan R dijelaskan dalam hukum?", a: ["Ohm", "Kirchhoff", "Faraday", "Coulomb"], c: "Ohm" },
+            { q: "Proses perpindahan panas melalui zat perantara tanpa perpindahan partikel?", a: ["Konduksi", "Konveksi", "Radiasi", "Evaporasi"], c: "Konduksi" },
+            { q: "Bayangan pada cermin datar bersifat?", a: ["Maya & Tegak", "Nyata & Terbalik", "Maya & Terbalik", "Nyata & Tegak"], c: "Maya & Tegak" },
+            { q: "Gelombang yang arah getarnya tegak lurus arah rambat?", a: ["Transversal", "Longitudinal", "Elektromagnetik", "Mekanik"], c: "Transversal" },
+            { q: "Satuan SI untuk usaha adalah?", a: ["Joule", "Watt", "Newton", "Pascal"], c: "Joule" },
+            { q: "Percepatan gravitasi bumi rata-rata?", a: ["9.8 m/s²", "10.8 m/s²", "8.8 m/s²", "1.6 m/s²"], c: "9.8 m/s²" },
+            { q: "Lensa pada mikroskop yang dekat dengan mata?", a: ["Okuler", "Objektif", "Kondensor", "Diafragma"], c: "Okuler" },
+            { q: "Zat yang sulit menghantarkan panas disebut?", a: ["Isolator", "Konduktor", "Semikonduktor", "Radiator"], c: "Isolator" },
+            { q: "Kekurangan kemampuan melihat benda jauh disebut?", a: ["Miopi", "Hipermetropi", "Presbiopi", "Astigmatisma"], c: "Miopi" },
+            { q: "Banyaknya getaran per detik disebut?", a: ["Frekuensi", "Periode", "Amplitudo", "Fase"], c: "Frekuensi" },
+            { q: "Rumus energi kinetik?", a: ["1/2 mv²", "mgh", "F x s", "P x t"], c: "1/2 mv²" },
+            { q: "Cermin yang digunakan pada spion kendaraan?", a: ["Cembung", "Cekung", "Datar", "Cekung-Cembung"], c: "Cembung" },
+            { q: "Hukum yang mengatur lintasan planet lonjong (elips)?", a: ["Hukum I Kepler", "Hukum II Newton", "Hukum I Newton", "Hukum Pascal"], c: "Hukum I Kepler" },
+            { q: "Gaya yang muncul akibat dua permukaan bersentuhan?", a: ["Gesek", "Magnet", "Gravitasi", "Pegas"], c: "Gesek" },
+            { q: "Satuan SI untuk massa?", a: ["Kilogram", "Gram", "Newton", "Ton"], c: "Kilogram" },
+            { q: "Perubahan suhu 1 derajat Celcius sama dengan?", a: ["1 Kelvin", "273 Kelvin", "32 Fahrenheit", "1.8 Kelvin"], c: "1 Kelvin" },
+            { q: "Alat untuk menaikkan/menurunkan tegangan AC?", a: ["Transformator", "Kapasitor", "Resistor", "Induktor"], c: "Transformator" },
+            { q: "Warna langit biru disebabkan oleh?", a: ["Hamburan Cahaya", "Pemantulan Cahaya", "Pembiasan Cahaya", "Interferensi Cahaya"], c: "Hamburan Cahaya" },
+            { q: "Massa jenis air murni adalah?", a: ["1 g/cm³", "10 g/cm³", "0.5 g/cm³", "100 g/cm³"], c: "1 g/cm³" },
+            { q: "Hukum Archimedes berkaitan dengan gaya?", a: ["Apung", "Gesek", "Magnet", "Listrik"], c: "Apung" },
+            { q: "Berapa jumlah planet di tata surya kita?", a: ["8", "9", "7", "10"], c: "8" },
+            { q: "Benda yang ditarik lemah oleh magnet disebut?", a: ["Paramagnetik", "Feromagnetik", "Diamagnetik", "Elektromagnetik"], c: "Paramagnetik" },
+            { q: "Radiasi matahari sampai ke bumi melalui?", a: ["Radiasi", "Konduksi", "Konveksi", "Induksi"], c: "Radiasi" },
+            { q: "Satuan daya listrik?", a: ["Watt", "Volt", "Ampere", "Joule"], c: "Watt" },
+            { q: "Bunyi yang frekuensinya di atas 20.000 Hz?", a: ["Ultrasonik", "Infrasonik", "Audiosonik", "Supersonik"], c: "Ultrasonik" }
+        ];
+
+        let currentStep = 0;
+        let score = 0;
+        let canClick = true;
+        let selectedQuestions = [];
+
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function initQuiz() {
+            // Kocok seluruh bank (50 soal), ambil 10 teratas
+            selectedQuestions = shuffle([...masterBank]).slice(0, 10);
+            // Kocok pilihan jawaban di 10 soal tersebut
+            selectedQuestions.forEach(q => q.a = shuffle([...q.a]));
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            canClick = true;
+            const data = selectedQuestions[currentStep];
+            document.getElementById('q-num').innerText = currentStep + 1;
+            document.getElementById('question-text').innerText = data.q;
+            document.getElementById('progress-bar').style.width = `${(currentStep / 10) * 100}%`;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            data.a.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "neu-btn p-5 font-caveat text-2xl hover:bg-white/40";
+                btn.innerText = opt;
+                btn.onclick = () => handleAnswer(opt, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selected, btn) {
+            if (!canClick) return;
+            canClick = false;
+            const correct = selectedQuestions[currentStep].c;
+            const allBtns = document.querySelectorAll('#options-container button');
+
+            if (selected === correct) {
+                btn.classList.add('correct-anim');
+                score += 10;
+                document.getElementById('live-score').innerText = `Skor: ${score}`;
+            } else {
+                btn.classList.add('wrong-anim');
+                allBtns.forEach(b => { if(b.innerText === correct) b.classList.add('correct-anim'); });
+            }
+
+            setTimeout(() => {
+                currentStep++;
+                if (currentStep < 10) loadQuestion();
+                else showResult();
+            }, 1200);
+        }
+
+        function showResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-grade').innerText = score;
+            const lbl = document.getElementById('grade-label');
+            if(score >= 90) lbl.innerText = "Jenius Fisika!";
+            else if(score >= 70) lbl.innerText = "Sangat Bagus!";
+            else lbl.innerText = "Terus Berlatih!";
+        }
+
+        initQuiz();
+    </script>
+</body>
+</html>

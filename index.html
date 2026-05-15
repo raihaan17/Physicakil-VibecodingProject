@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physickil | Pure & Simple</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Kalam:wght@300;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #ffffff; 
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px); 
+            background-size: 30px 30px; 
+            color: #1a1a1a;
+        }
+        .clean-card { 
+            background: #ffffff; 
+            border: 1px solid #e5e7eb;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .clean-card:hover {
+            border-color: #000000;
+            transform: translateY(-4px);
+        }
+        .font-hand { font-family: 'Caveat', cursive; }
+        .font-main { font-family: 'Kalam', cursive; }
+        
+        .floating {
+            animation: float 8s ease-in-out infinite;
+            position: absolute;
+            opacity: 0.05;
+            color: #000;
+            font-family: 'Caveat', cursive;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(-3deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-black selection:text-white">
+
+    <!-- Background Deco -->
+    <div class="floating text-7xl top-20 left-10" style="animation-delay: 0s;">F = ma</div>
+    <div class="floating text-6xl bottom-20 right-20" style="animation-delay: 2s;">E = mc²</div>
+    <div class="floating text-5xl top-1/2 left-1/4" style="animation-delay: 4s;">v = s/t</div>
+
+    <!-- Navigation -->
+    <nav class="relative z-10 p-8 flex justify-between items-center max-w-6xl mx-auto">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 border-2 border-black rounded-full flex items-center justify-center font-bold text-black text-lg">Φ</div>
+            <span class="text-2xl font-hand text-black tracking-tighter">PhysicaLux</span>
+        </div>
+        <div class="hidden md:flex gap-8 font-main text-[10px] uppercase tracking-[0.3em] font-bold">
+            <a href="#" class="border-b-2 border-black">Home</a>
+            <a href="simulation.html" class="hover:opacity-50 transition">Simulations</a>
+            <a href="quiz.html" class="hover:opacity-50 transition">Practice</a>
+            <a href="community.html" class="hover:opacity-50 transition">Community</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="relative z-10 max-w-5xl mx-auto px-8 pt-16 pb-24 text-center">
+        <h2 class="text-[10px] uppercase tracking-[0.6em] text-gray-400 mb-6 font-bold">Explore the Universe</h2>
+        <h1 class="text-6xl md:text-8xl font-hand text-black mb-8 leading-tight">
+            Fisika itu Simpel. <br> Mulai dari Sini.
+        </h1>
+        <p class="max-w-xl mx-auto text-base font-main text-gray-500 mb-16">
+            Platform interaktif tanpa ribet. Visualisasi nyata dan rumus terstruktur untuk kamu yang ingin paham rahasia alam semesta tanpa pusing.
+        </p>
+        
+        <!-- Module Grid (Struktur Tetap Sama) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <a href="simulation.html" class="clean-card p-10 rounded-2xl group text-left">
+                <div class="text-3xl mb-6 grayscale group-hover:grayscale-0 transition">🔬</div>
+                <h3 class="font-hand text-2xl text-black mb-2">Simulation</h3>
+                <p class="text-[11px] font-main text-gray-400">Eksperimen virtual real-time.</p>
+            </a>
+
+            <a href="quiz.html" class="clean-card p-10 rounded-2xl group text-left">
+                <div class="text-3xl mb-6 grayscale group-hover:grayscale-0 transition">📝</div>
+                <h3 class="font-hand text-2xl text-black mb-2">Practice</h3>
+                <p class="text-[11px] font-main text-gray-400">Uji pemahaman logikamu.</p>
+            </a>
+
+            <a href="formulas.html" class="clean-card p-10 rounded-2xl group text-left">
+                <div class="text-3xl mb-6 grayscale group-hover:grayscale-0 transition">📐</div>
+                <h3 class="font-hand text-2xl text-black mb-2">Formulas</h3>
+                <p class="text-[11px] font-main text-gray-400">Arsip rumus lengkap.</p>
+            </a>
+
+            <a href="community.html" class="clean-card p-10 rounded-2xl group text-left">
+                <div class="text-3xl mb-6 grayscale group-hover:grayscale-0 transition">🌐</div>
+                <h3 class="font-hand text-2xl text-black mb-2">Community</h3>
+                <p class="text-[11px] font-main text-gray-400">Diskusi fenomena dunia.</p>
+            </a>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-12 border-t border-gray-100 font-main text-[10px] tracking-widest uppercase text-gray-300">
+        "Everything is energy and that's all there is to it."
+    </footer>
+
+</body>
+</html>

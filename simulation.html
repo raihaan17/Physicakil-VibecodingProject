@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physickil - Advanced Simulation Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #e0e5ec; color: #2d3748; font-family: 'sans-serif'; }
+        .font-caveat { font-family: 'Caveat', cursive; }
+        .font-kalam { font-family: 'Kalam', cursive; }
+        .neu-flat { background: #e0e5ec; box-shadow: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff; border-radius: 20px; }
+        .neu-inset { background: #e0e5ec; box-shadow: inset 6px 6px 12px #a3b1c6, inset -6px -6px 12px #ffffff; border-radius: 15px; }
+        .neu-btn { background: #e0e5ec; box-shadow: 4px 4px 8px #a3b1c6, -4px -4px 8px #ffffff; border-radius: 10px; transition: all 0.2s; }
+        .neu-btn:active { box-shadow: inset 2px 2px 5px #a3b1c6, inset -2px -2px 5px #ffffff; }
+        .active-link { border-left: 4px solid #3b82f6; background: rgba(255,255,255,0.3); }
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #e0e5ec; }
+        ::-webkit-scrollbar-thumb { background: #a3b1c6; border-radius: 10px; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+    <!-- Bar Navigasi Atas -->
+<nav class="w-full max-w-3xl mx-auto flex justify-between items-center mb-8">
+    
+    <!-- TOMBOL BACK TO HOME -->
+    <a href="index.html" class="flex items-center gap-2 px-5 py-2.5 bg-black text-white rounded-xl hover:bg-gray-800 transition-all shadow-[4px_4px_0px_0px_#ccc] active:translate-y-1 active:shadow-none">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span class="text-[11px] font-black uppercase tracking-[0.15em]">Home</span>
+    </a>
+
+    <!-- Brand Label (Optional) -->
+    <div class="text-right hidden sm:block">
+        <span class="text-[10px] font-black uppercase text-gray-300 tracking-widest">PhysicaLux Simulation</span>
+    </div>
+</nav>
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Sidebar: Daftar 22 Materi -->
+        <div class="lg:col-span-3 space-y-4 max-h-screen overflow-y-auto pr-2 pb-10">
+            <h2 class="font-caveat text-3xl font-bold mb-6 sticky top-0 bg-[#e0e5ec] py-2">Daftar Materi</h2>
+            <div id="sim-menu" class="space-y-2">
+                <!-- Menu di-render oleh JavaScript -->
+            </div>
+        </div>
+
+        <!-- Area Utama: Simulasi & Penjelasan -->
+        <div class="lg:col-span-9 space-y-8">
+            
+            <!-- Simulasi Visual -->
+            <div class="neu-flat p-8">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h1 id="sim-title" class="font-caveat text-5xl font-bold text-slate-700">Pilih Materi</h1>
+                        <p id="sim-category" class="font-kalam text-blue-500 mt-2">Kategori: -</p>
+                    </div>
+                    <div class="neu-inset px-4 py-2 font-mono text-xs opacity-50">Simulation v2.4</div>
+                </div>
+
+                <div class="neu-inset h-64 md:h-96 w-full flex flex-col justify-center items-center relative overflow-hidden bg-white/20 mb-8">
+                    <div id="sim-display" class="transition-all duration-500 text-center p-4">
+                        <p class="font-kalam text-xl opacity-40">Klik materi di samping untuk memulai simulasi</p>
+                    </div>
+                    <div id="sim-formula" class="absolute bottom-4 right-6 font-kalam text-2xl text-blue-600/60 italic"></div>
+                </div>
+
+                <!-- Kontrol Slider -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="controls-area">
+                    <div class="neu-inset p-4">
+                        <label id="label-v1" class="block font-caveat text-xl mb-2 text-slate-600">Variabel 1: <span id="val-v1" class="text-blue-600">0</span></label>
+                        <input type="range" id="slider-1" class="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer" oninput="updateSimulation()">
+                    </div>
+                    <div class="neu-inset p-4">
+                        <label id="label-v2" class="block font-caveat text-xl mb-2 text-slate-600">Variabel 2: <span id="val-v2" class="text-green-600">0</span></label>
+                        <input type="range" id="slider-2" class="w-full h-2 bg-gray-300 rounded-lg appearance-none cursor-pointer" oninput="updateSimulation()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel Penjelasan -->
+            <div class="neu-flat p-8 space-y-6 bg-white/10">
+                <h3 class="font-caveat text-3xl font-bold border-b border-slate-300 pb-2">Penjelasan Konsep</h3>
+                <div id="sim-explanation" class="font-sans leading-relaxed text-slate-700 space-y-4">
+                    <p>Silakan pilih salah satu simulasi dari daftar di sisi kiri untuk melihat penjelasan mendalam mengenai prinsip fisika yang bekerja di baliknya.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const simData = [
+            { id: 0, cat: "Mekanika", t: "Gerak Lurus Beraturan (GLB)", f: "s = v . t", v1: "Kecepatan (v)", v2: "Waktu (t)", exp: "GLB adalah gerak benda pada lintasan lurus dengan kecepatan tetap. Di sini, percepatan bernilai nol. Contoh nyata adalah kereta api yang melaju pada rel lurus dengan kecepatan stabil." },
+            { id: 1, cat: "Mekanika", t: "Hukum II Newton", f: "F = m . a", v1: "Massa (m)", v2: "Gaya (F)", exp: "Percepatan sebuah benda berbanding lurus dengan gaya total yang bekerja padanya dan berbanding terbalik dengan massanya. Semakin berat benda, semakin besar gaya yang dibutuhkan untuk menggerakkannya." },
+            { id: 2, cat: "Fluida", t: "Hukum Archimedes", f: "Fa = ρ . g . V", v1: "Volume (V)", v2: "Massa Jenis (ρ)", exp: "Setiap benda yang dicelupkan ke dalam zat cair akan mengalami gaya angkat ke atas. Inilah alasan mengapa kapal besi raksasa bisa mengapung di lautan." },
+            { id: 3, cat: "Termodinamika", t: "Hukum Gas Ideal", f: "PV = nRT", v1: "Suhu (T)", v2: "Tekanan (P)", exp: "Menjelaskan hubungan antara tekanan, volume, dan suhu gas. Jika suhu naik dalam wadah tertutup, partikel gas bergerak lebih cepat dan menekan dinding wadah lebih kuat." },
+            { id: 4, cat: "Optik", t: "Pembiasan (Hukum Snellius)", f: "n1 sin θ1 = n2 sin θ2", v1: "Sudut Datang", v2: "Indeks Bias (n)", exp: "Cahaya akan membelok ketika berpindah dari satu medium ke medium lain (misal dari udara ke air) karena perbedaan kecepatan cahaya di kedua medium tersebut." },
+            { id: 5, cat: "Listrik", t: "Hukum Ohm", f: "V = I . R", v1: "Hambatan (R)", v2: "Arus (I)", exp: "Besar arus listrik yang mengalir melalui konduktor berbanding lurus dengan tegangan yang diberikan. Resistor digunakan untuk membatasi arus ini agar komponen elektronik tidak rusak." },
+            { id: 6, cat: "Astronomi", t: "Hukum Gravitasi Newton", f: "F = G(m1m2)/r²", v1: "Massa (M)", v2: "Jarak (r)", exp: "Setiap massa di alam semesta menarik massa lainnya. Gaya tarik ini melemah secara drastis seiring bertambahnya jarak antar benda (hukum kuadrat terbalik)." },
+            { id: 7, cat: "Gelombang", t: "Frekuensi Gelombang", f: "v = f . λ", v1: "Panjang Gelombang", v2: "Kecepatan (v)", exp: "Hubungan antara seberapa cepat gelombang merambat dengan seberapa sering getaran terjadi. Contohnya adalah perbedaan nada tinggi dan rendah pada alat musik." },
+            { id: 8, cat: "Energi", t: "Energi Kinetik", f: "Ek = ½ mv²", v1: "Massa (m)", v2: "Kecepatan (v)", exp: "Energi yang dimiliki benda karena gerakannya. Perhatikan bahwa kecepatan dipangkatkan dua, artinya menggandakan kecepatan akan melipatgandakan energi sebanyak empat kali!" },
+            { id: 9, cat: "Mekanika", t: "Gerak Parabola", f: "y = v0t sinθ - ½gt²", v1: "Sudut Elevasi", v2: "Kecepatan Awal", exp: "Gerak kombinasi antara GLB pada sumbu horizontal dan GLBB pada sumbu vertikal. Biasa ditemukan pada lintasan bola basket atau peluru." },
+            { id: 10, cat: "Fluida", t: "Tekanan Hidrostatis", f: "Ph = ρ . g . h", v1: "Kedalaman (h)", v2: "Massa Jenis (ρ)", exp: "Semakin dalam Anda menyelam, semakin berat beban air di atas Anda yang menekan tubuh. Inilah mengapa dinding bendungan di bagian bawah dibuat lebih tebal." },
+            { id: 11, cat: "Listrik", t: "Hukum Coulomb", f: "F = k(q1q2)/r²", v1: "Muatan (q)", v2: "Jarak (r)", exp: "Menjelaskan gaya tarik atau tolak antara dua benda bermuatan listrik. Mirip dengan gravitasi, tapi bisa bersifat tolak-menolak jika muatannya sama." },
+            { id: 12, cat: "Energi", t: "Energi Potensial", f: "Ep = m . g . h", v1: "Ketinggian (h)", v2: "Massa (m)", exp: "Energi tersimpan pada benda karena posisinya dalam medan gravitasi. Air di puncak air terjun memiliki energi potensial tinggi yang bisa diubah menjadi listrik." },
+            { id: 13, cat: "Magnet", t: "Gaya Lorentz", f: "F = B . I . L", v1: "Kuat Medan (B)", v2: "Arus (I)", exp: "Gaya yang timbul pada kawat berarus listrik di dalam medan magnet. Prinsip ini adalah dasar kerja motor listrik yang menggerakkan kipas angin atau mobil listrik." },
+            { id: 14, cat: "Optik", t: "Lensa Cembung", f: "1/f = 1/s + 1/s'", v1: "Jarak Benda (s)", v2: "Titik Fokus (f)", exp: "Lensa ini bersifat mengumpulkan cahaya (konvergen). Digunakan pada kacamata rabun dekat, mikroskop, dan lup." },
+            { id: 15, cat: "Mekanika", t: "Momentum", f: "p = m . v", v1: "Massa (m)", v2: "Kecepatan (v)", exp: "Ukuran kesukaran untuk menghentikan benda yang sedang bergerak. Truk besar memiliki momentum lebih besar daripada motor meskipun kecepatannya sama." },
+            { id: 16, cat: "Termodinamika", t: "Pemuaian Panjang", f: "ΔL = L0 . α . ΔT", v1: "Perubahan Suhu", v2: "Panjang Awal", exp: "Benda akan memanjang saat dipanaskan. Itulah sebabnya sambungan rel kereta api diberi celah agar rel tidak melengkung saat cuaca terik." },
+            { id: 17, cat: "Listrik", t: "Kapasitansi", f: "C = Q / V", v1: "Muatan (Q)", v2: "Tegangan (V)", exp: "Kemampuan komponen bernama kapasitor untuk menyimpan muatan listrik. Kapasitor berfungsi seperti baterai sementara di dalam sirkuit elektronik." },
+            { id: 18, cat: "Gelombang", t: "Efek Doppler", f: "fp = (v±vp)/(v±vs) . fs", v1: "Kecepatan Sumber", v2: "Frekuensi Asli", exp: "Perubahan frekuensi bunyi saat sumber bunyi bergerak mendekati atau menjauhi pendengar. Contoh: suara sirine ambulans yang terdengar lebih melengking saat mendekat." },
+            { id: 19, cat: "Mekanika", t: "Gaya Pegas (Hukum Hooke)", f: "F = k . Δx", v1: "Konstanta (k)", v2: "Perpanjangan (x)", exp: "Gaya pemulih yang timbul pada benda elastis. Semakin keras pegasnya, semakin besar gaya yang diperlukan untuk meregangkannya." },
+            { id: 20, cat: "Modern", t: "Energi Foton", f: "E = h . f", v1: "Frekuensi (f)", v2: "Konstanta Planck", exp: "Cahaya berperilaku seperti paket energi kecil yang disebut foton. Semakin tinggi frekuensinya (seperti sinar UV), semakin besar energi yang dibawanya." },
+            { id: 21, cat: "Mekanika", t: "Torsi (Momen Gaya)", f: "τ = F . r", v1: "Gaya (F)", v2: "Lengan Gaya (r)", exp: "Kecenderungan gaya untuk memutar benda pada porosnya. Membuka pintu akan lebih mudah jika Anda mendorong di bagian gagang (r jauh) daripada dekat engsel." }
+        ];
+
+        // Render Menu
+        const menuContainer = document.getElementById('sim-menu');
+        simData.forEach(item => {
+            const div = document.createElement('div');
+            div.className = "neu-btn p-3 cursor-pointer text-sm font-medium hover:bg-white/50 transition-all sim-item";
+            div.innerHTML = `<strong>${item.t}</strong><br><small class="text-gray-500">${item.cat}</small>`;
+            div.onclick = () => selectSim(item.id, div);
+            menuContainer.appendChild(div);
+        });
+
+        let currentActive = null;
+
+        function selectSim(id, element) {
+            const data = simData[id];
+            currentActive = data;
+
+            // Update UI
+            document.querySelectorAll('.sim-item').forEach(el => el.classList.remove('active-link'));
+            element.classList.add('active-link');
+
+            document.getElementById('sim-title').innerText = data.t;
+            document.getElementById('sim-category').innerText = "Kategori: " + data.cat;
+            document.getElementById('sim-formula').innerText = data.f;
+            document.getElementById('label-v1').innerHTML = `${data.v1}: <span id="val-v1" class="text-blue-600">5</span>`;
+            document.getElementById('label-v2').innerHTML = `${data.v2}: <span id="val-v2" class="text-green-600">5</span>`;
+            
+            // Render Explanation
+            document.getElementById('sim-explanation').innerHTML = `
+                <p class="text-lg font-semibold text-slate-800">Apa itu ${data.t}?</p>
+                <p>${data.exp}</p>
+                <div class="neu-inset p-4 mt-4 bg-blue-50/50">
+                    <p class="font-bold">Rumus Utama:</p>
+                    <code class="text-xl text-blue-700">${data.f}</code>
+                </div>
+            `;
+
+            // Reset Sliders
+            document.getElementById('slider-1').value = 5;
+            document.getElementById('slider-2').value = 5;
+            updateSimulation();
+        }
+
+        function updateSimulation() {
+            if(!currentActive) return;
+            const v1 = document.getElementById('slider-1').value;
+            const v2 = document.getElementById('slider-2').value;
+            document.getElementById('val-v1').innerText = v1;
+            document.getElementById('val-v2').innerText = v2;
+
+            // Visual Logic (Simple CSS Manipulation)
+            const display = document.getElementById('sim-display');
+            display.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <div class="w-16 h-16 rounded-full bg-blue-500 shadow-lg mb-4 transition-all duration-300" 
+                         style="transform: scale(${v1/5}); opacity: ${v2/10 + 0.2}; filter: hue-rotate(${currentActive.id * 20}deg)">
+                    </div>
+                    <p class="font-kalam">Visualisasi aktif untuk ${currentActive.t}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
